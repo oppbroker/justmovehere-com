@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>December in South Florida: Winterfest, Christmas on Las Olas &amp; More</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #ececec; font-family: Georgia, 'Times New Roman', serif; color: #222; padding: 24px 12px; }
+  .email { max-width: 680px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 18px rgba(0,0,0,.18); }
+  /* Header banner */
+  .banner { background: #0d0d0d; color: #fff; text-align: center; padding: 34px 30px 28px; border-bottom: 5px solid #c9a227; }
+  .banner .brand { font-family: Arial, Helvetica, sans-serif; letter-spacing: 6px; font-size: 15px; color: #c9a227; text-transform: uppercase; }
+  .banner .logo-card { display: inline-block; background: #ffffff; border-radius: 10px; padding: 14px 22px 10px; margin-bottom: 6px; }
+  .banner .logo-card img { display: block; width: 300px; max-width: 100%; height: auto; }
+  .headshot-round { border-radius: 50%; border: 3px solid #c9a227; background: #ffffff; object-fit: cover; }
+  .referrals .headshot-round { width: 118px; height: 118px; margin-bottom: 14px; }
+  .closing .headshot-round { width: 84px; height: 84px; float: left; margin: 2px 16px 8px 0; }
+  .footer .logo-card { display: inline-block; background: #ffffff; border-radius: 8px; padding: 10px 16px 7px; margin-top: 16px; }
+  .footer .logo-card img { display: block; width: 190px; max-width: 100%; height: auto; }
+  .banner h1 { font-size: 34px; font-weight: normal; margin: 12px 0 6px; line-height: 1.2; }
+  .banner .tagline { font-style: italic; color: #d8d8d8; font-size: 16px; }
+  .intro { padding: 26px 38px 6px; font-size: 16.5px; line-height: 1.65; }
+  .intro p { margin-bottom: 14px; }
+  /* Featured */
+  .featured { margin: 22px 38px 8px; border: 1px solid #e3e3e3; }
+  .featured img { width: 100%; display: block; }
+  .featured .body { padding: 22px 26px 24px; }
+  .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; letter-spacing: 3px; text-transform: uppercase; color: #b08d1e; margin-bottom: 8px; }
+  .featured h2, .event h3 { font-weight: normal; color: #111; }
+  .featured h2 { font-size: 26px; line-height: 1.25; margin-bottom: 8px; }
+  .meta { font-family: Arial, Helvetica, sans-serif; font-size: 13.5px; color: #555; line-height: 1.55; margin-bottom: 12px; }
+  .meta strong { color: #111; }
+  .blurb { font-size: 15.5px; line-height: 1.65; margin-bottom: 14px; }
+  a.more { font-family: Arial, Helvetica, sans-serif; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #b08d1e; text-decoration: none; border-bottom: 2px solid #c9a227; padding-bottom: 2px; }
+  a.more:hover { color: #0d0d0d; }
+  /* Section divider */
+  .divider { text-align: center; margin: 30px 38px 4px; }
+  .divider span { font-family: Arial, Helvetica, sans-serif; letter-spacing: 4px; font-size: 13px; text-transform: uppercase; color: #888; }
+  .divider hr { border: none; border-top: 1px solid #ddd; margin-top: 10px; }
+  /* Event rows */
+  .event { display: flex; gap: 22px; margin: 0 38px; padding: 24px 0; border-bottom: 1px solid #e7e7e7; }
+  .event img { width: 218px; height: 152px; object-fit: cover; flex: none; display: block; }
+  .event h3 { font-size: 20.5px; line-height: 1.3; margin-bottom: 6px; }
+  .event .blurb { font-size: 14.5px; }
+  /* Referrals band */
+  .referrals { margin: 28px 38px 4px; background: #0d0d0d; color: #f2f2f2; padding: 30px 32px; text-align: center; border-top: 5px solid #c9a227; }
+  .referrals h2 { font-weight: normal; font-size: 25px; color: #fff; margin-bottom: 12px; }
+  .referrals p { font-size: 15.5px; line-height: 1.65; margin-bottom: 12px; }
+  .referrals .contact { font-family: Arial, Helvetica, sans-serif; font-size: 14.5px; line-height: 1.7; color: #e9cf7a; }
+  .referrals .contact a { color: #e9cf7a; }
+  /* JustMoveHere band */
+  .jmh { margin: 28px 38px 4px; background: #f7f2e2; border: 1px solid #e4d9ae; padding: 30px 32px; text-align: center; }
+  .jmh h2 { font-weight: normal; font-size: 24px; margin-bottom: 12px; color: #111; }
+  .jmh p { font-size: 15.5px; line-height: 1.65; margin-bottom: 14px; }
+  .jmh .slogan { font-style: italic; font-size: 17px; color: #6d5a10; margin-bottom: 18px; }
+  .btn { display: inline-block; background: #0d0d0d; color: #fff !important; font-family: Arial, Helvetica, sans-serif; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 13px 30px; border: 2px solid #c9a227; }
+  /* Closing */
+  .closing { padding: 28px 38px 8px; font-size: 16px; line-height: 1.65; }
+  .closing p { margin-bottom: 14px; }
+  .footer { background: #0d0d0d; color: #ccc; text-align: center; padding: 28px 30px 32px; margin-top: 26px; border-top: 5px solid #c9a227; font-family: Arial, Helvetica, sans-serif; }
+  .footer .name { color: #fff; font-size: 18px; letter-spacing: 1px; }
+  .footer .role { color: #c9a227; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin: 4px 0 12px; }
+  .footer p { font-size: 13.5px; line-height: 1.8; }
+  .footer a { color: #e9cf7a; text-decoration: none; }
+  @media (max-width: 560px) {
+    .event { flex-direction: column; }
+    .event img { width: 100%; height: auto; }
+    .intro, .closing { padding-left: 22px; padding-right: 22px; }
+    .featured, .referrals, .jmh { margin-left: 22px; margin-right: 22px; }
+    .event, .divider { margin-left: 22px; margin-right: 22px; }
+    .banner h1 { font-size: 27px; }
+  }
+</style>
+</head>
+<body>
+<div class="email">
+
+  <!-- HEADER BANNER -->
+  <div class="banner">
+    <div class="logo-card"><img src="images/oppenheim-realty-logo.png" alt="Oppenheim Realty"></div>
+    <h1>December in South Florida</h1>
+    <div class="tagline">Winterfest, Christmas on Las Olas &amp; More</div>
+  </div>
+
+  <div class="intro">
+    <p>Hello, and happy holidays!</p>
+    <p>December is South Florida at its best, and there's no shortage of ways to get out and enjoy it. Here's what's happening around town this month.</p>
+  </div>
+
+  <!-- FEATURED EVENT -->
+  <div class="featured">
+    <img src="images/winterfest.jpg" alt="Decorated boats lit up at night during the Winterfest Boat Parade">
+    <div class="body">
+      <div class="kicker">Featured Event</div>
+      <h2>Seminole Hard Rock Winterfest Boat Parade</h2>
+      <div class="meta"><strong>Saturday, December 12</strong> &middot; Parade starts 6:00 PM (pre-show 5:30 PM)<br>New River &amp; Intracoastal Waterway, Fort Lauderdale</div>
+      <p class="blurb">The 55th annual Winterfest Boat Parade is back, and this year it's the grand finale of Fort Lauderdale's America 250 celebration. Around 100 boats decked out in lights and holiday displays will cruise about 12 miles along the New River and Intracoastal Waterway, all the way up to Pompano Beach. This year's theme is "Party in the U.S.A.," and country duo LOCASH is leading the way as grand marshal.</p>
+      <p class="blurb">Watching from shore is free, and there are great spots all along the route. The official viewing area at Las Olas Intracoastal Promenade Park opens at 4:00 PM with live entertainment before the parade, with tickets at $40 for adults and $30 for kids 12 and under. If you're planning to go, get there early, the bridges and roads around the route fill up fast.</p>
+      <a class="more" href="https://winterfestparade.com/">More info</a>
+    </div>
+  </div>
+
+  <div class="divider"><span>More Local Events</span><hr></div>
+
+  <!-- 1 -->
+  <div class="event">
+    <img src="images/christmas-las-olas.jpg" alt="Christmas on Las Olas festival entrance">
+    <div>
+      <h3>Christmas on Las Olas</h3>
+      <div class="meta"><strong>Tuesday, December 1, 5:00&ndash;10:00 PM</strong><br>Las Olas Boulevard, between SE 6th and SE 11th Avenues, Fort Lauderdale</div>
+      <p class="blurb">The 64th annual street festival, and it's free. Real snow on Snow Mountain, a free ice skating rink, Santa's Village, more than 60 holiday vendors, and live performances from over 30 local schools and community groups.</p>
+      <a class="more" href="https://lasolasboulevard.com/christmasonlasolas">More info</a>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="event">
+    <img src="images/delray-tree.jpg" alt="Delray Beach 100-foot Christmas tree lit up at night">
+    <div>
+      <h3>Delray Beach 100-Foot Christmas Tree Lighting &amp; Yuletide Festival</h3>
+      <div class="meta"><strong>Tuesday, December 1, 6:00&ndash;9:00 PM</strong><br>Old School Square, 51 N. Swinton Avenue, Delray Beach</div>
+      <p class="blurb">Santa lights Delray's famous 100-foot tree at 7:00 PM, with Atlantic Avenue closed for a street festival with food, games, carolers, and a silent disco. Free to attend, and the tree and Santa's Holiday Village stay up through New Year's Day.</p>
+      <a class="more" href="https://delraybeachfl.gov/our-city/things-to-do/100-ft-christmas-tree">More info</a>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="event">
+    <img src="images/sandi.jpg" alt="Sandi, the 35-foot holiday sand tree in West Palm Beach">
+    <div>
+      <h3>Sandi the Sand Tree: Holiday in Paradise</h3>
+      <div class="meta"><strong>Tree lighting Thursday, December 3, 6:00&ndash;10:00 PM</strong>, then nightly through December 31<br>West Palm Beach Waterfront, 100 N. Clematis Street</div>
+      <p class="blurb">Sandi, the world's only 35-foot, 700-ton holiday sand tree, lights up the waterfront for a free celebration with live entertainment. Nightly music-and-light shows run all month, plus Ferris wheel rides and a New Year's Eve fireworks show over the Intracoastal.</p>
+      <a class="more" href="https://www.wpb.org/Residents/Community-Events/Events/Holiday-in-Paradise">More info</a>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="event">
+    <img src="images/sistrunk.jpg" alt="Holiday tree lighting celebration in Fort Lauderdale">
+    <div>
+      <h3>Light Up Sistrunk</h3>
+      <div class="meta"><strong>Friday, December 4, 5:00&ndash;8:00 PM</strong><br>Sistrunk Boulevard, between NW 9th and 11th Avenues, Fort Lauderdale</div>
+      <p class="blurb">A free neighborhood celebration with live music, food trucks, a kids zone with Santa, a free toy giveaway, and the lighting of the giant holiday tree at 7:00 PM.</p>
+      <a class="more" href="https://www.parks.fortlauderdale.gov/special-events/special-events/light-up-the-holidays">More info</a>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="event">
+    <img src="images/pb-boat-parade.jpg" alt="Decorated boat in the Palm Beach Holiday Boat Parade">
+    <div>
+      <h3>Palm Beach Holiday Boat Parade</h3>
+      <div class="meta"><strong>Saturday, December 5, 6:00 PM</strong><br>Intracoastal Waterway, North Palm Beach to Jupiter Inlet Lighthouse</div>
+      <p class="blurb">The 32nd annual parade sends up to 80 decorated boats up the Intracoastal behind a traveling fireworks display, arriving at the Jupiter Inlet Lighthouse around 8:00 PM. Free to watch from parks along the route. Bring a new, unwrapped toy, the parade doubles as a Toys for Tots drive.</p>
+      <a class="more" href="https://marinepbc.org/boat-parade">More info</a>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="event">
+    <img src="images/menorah.png" alt="Menorah lighting celebration at Las Olas Oceanside Park">
+    <div>
+      <h3>Menorah Lighting Celebration</h3>
+      <div class="meta"><strong>Sunday, December 6, 6:00 PM</strong><br>Las Olas Oceanside Park, Fort Lauderdale</div>
+      <p class="blurb">The city's annual menorah lighting by the beach, marking the third night of Hanukkah, with music and traditional treats. Free.</p>
+      <a class="more" href="https://www.parks.fortlauderdale.gov/special-events/special-events/light-up-the-holidays">More info</a>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="event">
+    <img src="images/santa-beach.webp" alt="Santa Claus on the beach in Fort Lauderdale">
+    <div>
+      <h3>Santa on the Beach</h3>
+      <div class="meta"><strong>Tuesday, December 8, 12:30 PM</strong><br>Fort Lauderdale Beach Park, 1005 Seabreeze Boulevard</div>
+      <p class="blurb">Santa and his elves stroll the beach handing out candy canes, starting at Fort Lauderdale Beach Park and heading north. Free, and a fun one for the kids.</p>
+      <a class="more" href="https://discoverftlbeach.com/events/category/holiday/">More info</a>
+    </div>
+  </div>
+
+  <!-- WE LOVE REFERRALS (middle of the event list) -->
+  <div class="referrals">
+    <img class="headshot-round" src="images/zachary-headshot.png" alt="Zachary Oppenheim">
+    <h2>We Love Referrals</h2>
+    <p>Most of my business comes from people like you sending friends and family my way, and I never take that for granted. If you know anybody who is thinking about a move in the future, buying, selling, or renting, please feel free to pass along my information. I will take great care of them.</p>
+    <p class="contact">Zachary Oppenheim, Broker, Oppenheim Realty<br>786-862-5868 &middot; <a href="mailto:Zack@OppenheimRealty.com">Zack@OppenheimRealty.com</a></p>
+  </div>
+
+  <!-- 8 -->
+  <div class="event">
+    <img src="images/carter-park.png" alt="Light Up Carter Park holiday celebration">
+    <div>
+      <h3>Light Up Carter Park</h3>
+      <div class="meta"><strong>Friday, December 11, 5:00&ndash;8:00 PM</strong><br>Carter Park, 1450 W. Sunrise Boulevard, Fort Lauderdale</div>
+      <p class="blurb">A free family evening with live performances, bounce houses, train rides, face painters, and holiday crafts, wrapping up with the lighting of the Carter Park holiday tree.</p>
+      <a class="more" href="https://www.parks.fortlauderdale.gov/special-events/special-events/light-up-the-holidays">More info</a>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="event">
+    <img src="images/fantasy-lights.jpg" alt="Animated light display at Holiday Fantasy of Lights, Tradewinds Park">
+    <div>
+      <h3>Holiday Fantasy of Lights</h3>
+      <div class="meta"><strong>Nightly, November 21 &ndash; January 2, 6:00&ndash;10:00 PM</strong><br>Tradewinds Park, 3600 W. Sample Road, Coconut Creek</div>
+      <p class="blurb">South Florida's original drive-through light show is back for its 32nd year. Three miles of giant animated displays, all from the comfort of your car. $34 per car at the gate, and it's open every night including Christmas Eve, Christmas Day, and New Year's Eve.</p>
+      <a class="more" href="https://holidaylightsdrivethru.com/">More info</a>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="event">
+    <img src="images/nutcracker.jpg" alt="The Nutcracker ballet on stage">
+    <div>
+      <h3>The Nutcracker: Arts Ballet Theatre of Florida</h3>
+      <div class="meta"><strong>Friday, December 18 &ndash; Sunday, December 20</strong><br>Lillian S. Wells Hall at The Parker, 707 NE 8th Street, Fort Lauderdale</div>
+      <p class="blurb">The holiday classic returns to The Parker for three performances: Friday and Saturday at 7:00 PM, Sunday at 3:00 PM. Tickets at parkerplayhouse.com.</p>
+      <a class="more" href="https://parkerplayhouse.com/">More info</a>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <div class="event">
+    <img src="images/zoo-lights.jpg" alt="Zoo Lights holiday display at Palm Beach Zoo">
+    <div>
+      <h3>Zoo Lights: Magic in the Wild</h3>
+      <div class="meta"><strong>Select nights, November 20 &ndash; January 3</strong><br>Palm Beach Zoo, 1301 Summit Boulevard, West Palm Beach</div>
+      <p class="blurb">An after-hours walk through the zoo lit up for the holidays: a traditional holiday area, a polar dreamscape, glowing pathways, a towering tree, crafts, and photos with Santa. Check the zoo's calendar for dates, as some nights are adults-only and there is no event on Christmas Eve or Christmas Day.</p>
+      <a class="more" href="https://www.palmbeachzoo.org/zoo-lights">More info</a>
+    </div>
+  </div>
+
+  <!-- 12 -->
+  <div class="event">
+    <img src="images/cityplace-snowfall.jpg" alt="Snowfall at CityPlace in downtown West Palm Beach">
+    <div>
+      <h3>Nightly Snowfall at CityPlace</h3>
+      <div class="meta"><strong>Nightly, November 14 &ndash; December 31</strong>, at 6:30, 7:30, and 8:30 PM<br>CityPlace, 700 S. Rosemary Avenue, West Palm Beach</div>
+      <p class="blurb">Snow falls three times a night in the heart of downtown West Palm Beach, with a new Discovery Tree, Santa's Workshop, and outdoor holiday movie nights as part of CityPlace's Season of Glow.</p>
+      <a class="more" href="https://downtownwpb.com/holidays">More info</a>
+    </div>
+  </div>
+
+  <!-- 13 -->
+  <div class="event" style="border-bottom:none;">
+    <img src="images/countdown.jpg" alt="The lighted anchor at Fort Lauderdale's Downtown Countdown">
+    <div>
+      <h3>Orange Bowl Downtown Countdown: New Year's Eve</h3>
+      <div class="meta"><strong>Thursday, December 31, 4:30 PM &ndash; 1:00 AM</strong><br>Downtown Fort Lauderdale, SW 2nd Street and SW 5th Avenue</div>
+      <p class="blurb">Ring in 2027 at the city's free New Year's Eve street festival, with kids' activities early in the evening, live music after dark, and the lighted anchor drop at midnight.</p>
+      <a class="more" href="https://www.parks.fortlauderdale.gov/special-events/special-events/downtown-countdown">More info</a>
+    </div>
+  </div>
+
+  <!-- JUSTMOVEHERE.COM -->
+  <div class="jmh">
+    <h2>Thinking About a Move to South Florida?</h2>
+    <p>If you or someone you know is looking to relocate to South Florida, take a look at JustMoveHere.com. You will find our monthly Upcoming Events section, pages on the area's new construction condo projects, and neighborhood and relocation guides to help you get to know the area before you make the move.</p>
+    <p class="slogan">"New life, new home. South Florida."</p>
+    <a class="btn" href="https://www.justmovehere.com">Visit JustMoveHere.com</a>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <img class="headshot-round" src="images/zachary-headshot.png" alt="Zachary Oppenheim">
+    <p>Wishing you and your family a wonderful holiday season. If you're thinking about a move in the new year, or you know someone who is, I'd love to help.</p>
+    <p>Warmly,<br><strong>Zachary Oppenheim</strong><br>Broker, Oppenheim Realty</p>
+    <div style="clear: both;"></div>
+  </div>
+
+  <!-- FOOTER / SIGNATURE -->
+  <div class="footer">
+    <div class="name">Zachary Oppenheim</div>
+    <div class="role">Broker, Oppenheim Realty</div>
+    <p>786-862-5868 &middot; <a href="mailto:Zack@OppenheimRealty.com">Zack@OppenheimRealty.com</a><br>3303 NE 32nd St, Fort Lauderdale, FL 33308</p>
+    <div class="logo-card"><img src="images/oppenheim-realty-logo.png" alt="Oppenheim Realty"></div>
+  </div>
+
+</div>
+</body>
+</html>
