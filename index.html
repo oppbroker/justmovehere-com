@@ -81,7 +81,7 @@
   .hero-loc{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
   .hero-loc .pulse{width:8px;height:8px;border-radius:50%;background:#2aa7d6;flex:none}
   .hero h1{font-size:clamp(44px,8.5vw,92px);font-weight:800;color:#fff;margin:20px 0 6px;max-width:24ch}
-  .hero h1 .accent{color:#7ed2f2}
+  .hero h1 .accent{color:#7ed2f2;-webkit-text-stroke:1px #fff;paint-order:stroke fill}
   @media (max-width:760px){ .hero h1{font-size:8.8vw} }
   .hero-tag{font-size:clamp(19px,2.6vw,26px);font-weight:500;color:#e6f4fa;max-width:34ch}
   .hero-cap{margin-top:14px;font-size:14px;color:rgba(230,244,250,.85);font-weight:600;letter-spacing:.04em;text-transform:uppercase;min-height:20px}
@@ -520,17 +520,29 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
     <a class="sub-back" href="#top">&larr; Back to home</a>
     <div class="sec-head">
             <h2>Neighborhood snapshots</h2>
-      <p>Not where to visit for an afternoon, but what daily life feels like if your front door is there: your morning walk, your regular dinner street, and how fast you can get to the water. Use the guide filter under each snapshot to see the picks near it.</p>
+      <p>Not where to visit for an afternoon, but what daily life feels like if your front door is there: your morning walk, your regular dinner street, and how fast you can get to the water. Pick a city below and you&rsquo;ll get snapshots of its neighborhoods &mdash; what each one feels like day to day, and what&rsquo;s on your doorstep.</p>
     </div>
     <div class="city-dropdown">
-  <label class="city-dropdown-label" for="hoodCitySelect">Neighborhood snapshots by city</label>
+  <label class="city-dropdown-label" for="hoodCitySelect">Pick a city</label>
   <select class="city-dropdown-select" id="hoodCitySelect" onchange="if(this.value){window.location.href=this.value;}">
       <option value="">Pick a city&hellip;</option>
       <option value="neighborhoods-fort-lauderdale.html">Fort Lauderdale</option>
-      <option value="neighborhoods-wilton-manors.html">Wilton Manors</option>
-      <option value="neighborhoods-oakland-park.html">Oakland Park</option>
-      <option value="neighborhoods-pompano-beach.html">Pompano Beach</option>
+      <option value="neighborhoods-coconut-creek.html">Coconut Creek</option>
+      <option value="neighborhoods-coral-springs.html">Coral Springs</option>
+      <option value="neighborhoods-davie.html">Davie</option>
+      <option value="neighborhoods-deerfield-beach.html">Deerfield Beach</option>
       <option value="neighborhoods-hollywood.html">Hollywood</option>
+      <option value="neighborhoods-lauderhill.html">Lauderhill</option>
+      <option value="neighborhoods-margate.html">Margate</option>
+      <option value="neighborhoods-miramar.html">Miramar</option>
+      <option value="neighborhoods-oakland-park.html">Oakland Park</option>
+      <option value="neighborhoods-pembroke-pines.html">Pembroke Pines</option>
+      <option value="neighborhoods-plantation.html">Plantation</option>
+      <option value="neighborhoods-pompano-beach.html">Pompano Beach</option>
+      <option value="neighborhoods-sunrise.html">Sunrise</option>
+      <option value="neighborhoods-tamarac.html">Tamarac</option>
+      <option value="neighborhoods-weston.html">Weston</option>
+      <option value="neighborhoods-wilton-manors.html">Wilton Manors</option>
   </select>
 </div>
 <style>
@@ -541,15 +553,7 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
   .city-dropdown-select:focus{outline:3px solid var(--blue-bright,#2aa7d6);outline-offset:1px;border-color:var(--blue,#1590c2)}
 </style>
 
-<div class="hoods">
-      <div class="hood"><h3>Victoria Park</h3><p>Tree-canopied streets just east of downtown, older Florida charm mixed with new builds, and Holiday Park&rsquo;s courts, fields, and library at its heart.</p><p class="doorstep"><b>On your doorstep:</b> parks and courts at Holiday Park, Las Olas dining minutes south, and the beach a short drive east. Groceries and school runs feel neighborhood-scale, not tourist-scale.</p><p class="vibe">Leafy · Walkable · Local</p><button type="button" class="hood-filter" data-hood-jump="Las Olas &amp; Downtown">See guide picks near Las Olas &amp; Downtown &rarr;</button></div>
-      <div class="hood"><h3>Coral Ridge</h3><p>Waterfront streets and yacht-basin views north of Sunrise, close to the beach and the Galleria, with a quiet, established feel.</p><p class="doorstep"><b>On your doorstep:</b> canals and the Intracoastal behind you, Hugh Taylor Birch trails nearby, and the beach without living in the beach crowds. Built for boaters who still want a quiet street.</p><p class="vibe">Waterfront · Established · Boater-friendly</p><button type="button" class="hood-filter" data-hood-jump="Fort Lauderdale Beach">See guide picks on Fort Lauderdale Beach &rarr;</button></div>
-      <div class="hood"><h3>Las Olas &amp; Downtown</h3><p>Condos and lofts steps from the boulevard&rsquo;s restaurants, the Riverwalk, and the arts district. The city&rsquo;s living room.</p><p class="doorstep"><b>On your doorstep:</b> local food is the lifestyle here: dinner on Las Olas, the free Water Trolley on the New River, museums and the Riverwalk for an evening stroll. Easiest neighborhood for living well without getting in the car.</p><p class="vibe">Urban · Dining · Nightlife</p><button type="button" class="hood-filter" data-hood-jump="Las Olas &amp; Downtown">See guide picks in Las Olas &amp; Downtown &rarr;</button></div>
-      <div class="hood"><h3>The Beach</h3><p>A1A living: sunrise over the Atlantic, the promenade as your front yard, and the Intracoastal marinas right behind you.</p><p class="doorstep"><b>On your doorstep:</b> the beach is not an outing, it is before work. Sunrise walks, volleyball, and the promenade replace a gym, while Birch State Park gives you shade and trails when you want green, not sand.</p><p class="vibe">Oceanfront · Active · Resort energy</p><button type="button" class="hood-filter" data-hood-jump="Fort Lauderdale Beach">See guide picks on Fort Lauderdale Beach &rarr;</button></div>
-      <div class="hood"><h3>17th Street &amp; Harbor Beach</h3><p>The marina side of town: yacht basins, the causeway to the beach, and waterfront dining along the Intracoastal, with quieter residential streets tucked behind it.</p><p class="doorstep"><b>On your doorstep:</b> golden hour over the marinas, dinner where the boats dock, and the fastest hop to the beach and the port. A strong fit if your life already revolves around the water.</p><p class="vibe">Marinas · Waterfront dining · Causeway</p><button type="button" class="hood-filter" data-hood-jump="17th Street &amp; Harbors">See guide picks at 17th Street &amp; Harbors &rarr;</button></div>
-      <div class="hood"><h3>West Broward &amp; the Everglades edge</h3><p>Weston, Sunrise, and Davie: more space, big parks, and the Everglades as the western horizon, with an easy drive back to the coast.</p><p class="doorstep"><b>On your doorstep:</b> Markham Park, Flamingo Gardens, boardwalks, and enormous sunsets. You trade a beachfront address for trails, dark skies, and room to breathe, and you still get to the sand in one drive.</p><p class="vibe">Spacious · Parks · Big-sky sunsets</p><button type="button" class="hood-filter" data-hood-jump="West Broward &amp; Everglades">See guide picks in West Broward &amp; Everglades &rarr;</button></div>
-    </div>
-    <div class="panel-actions" style="margin-top:22px">
+<div class="panel-actions" style="margin-top:22px">
       <a class="btn btn-primary" href="https://findsfloridahomes.com/listing" target="_blank" rel="noopener">See homes in these areas</a>
       
     </div>
