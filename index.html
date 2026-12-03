@@ -848,9 +848,8 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
   <div class="wrap">
     <div class="movenow-band">
       <h3>Ready when you are.</h3>
-      <p>Buying or renting, start with the form that fits. Fill it in right here and it goes straight to Zack Oppenheim at Oppenheim Realty.</p>
-      <button type="button" class="private-cta" id="moveNowBtn">I&rsquo;d like to move now &rarr;</button>
-      <p class="movenow-note">Tell us where you&rsquo;re starting from and when you want to be here, and Zack at Oppenheim Realty will reach out personally. Still thinking it over? Pick buy or rent below and share what you can &mdash; no pressure either way.</p>
+      <p>Buying or renting, start with the form that fits.</p>
+            <p class="movenow-note">Tell us where you&rsquo;re starting from and when you want to be here, and Zack at Oppenheim Realty will reach out personally. Still thinking it over? Pick buy or rent below and share what you can &mdash; no pressure either way.</p>
     <div class="form-chooser" role="group" aria-label="Choose the buy form or the rent form">
         <button type="button" id="chooseBuy" aria-pressed="false" aria-controls="buyerCard">
           <small>Buying</small>
@@ -1034,18 +1033,6 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
   });
   render();
 
-})();
-</script>
-<script>
-(function(){
-  "use strict";
-
-  /* ---------- I'd like to move now: go to the buy/rent chooser ---------- */
-  var moveBtn = document.getElementById("moveNowBtn");
-  moveBtn.addEventListener("click", function(){
-    var chooser = document.querySelector(".form-chooser");
-    if(chooser){ chooser.scrollIntoView({behavior:"smooth", block:"center"}); }
-  });
 })();
 </script>
 <script>
