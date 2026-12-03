@@ -848,60 +848,10 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
   <div class="wrap">
     <div class="movenow-band">
       <h3>Ready when you are.</h3>
-      <p>Buying or renting, start with the form that fits. Your answers open in your email app addressed to Zack Oppenheim at Oppenheim Realty, so they land straight in a real inbox.</p>
-      <button type="button" class="private-cta" id="moveNowBtn" aria-expanded="false" aria-controls="leadCard">I&rsquo;d like to move now &rarr;</button>
-      <p class="movenow-note">Tell us where you&rsquo;re starting from and when you want to be here, and Zack at Oppenheim Realty will reach out personally. Still thinking it over? Use the same form below and pick your timeline &mdash; no pressure either way.</p>
-    <div class="lead-card" id="leadCard">
-      <h2>Let&rsquo;s get your move started</h2>
-      <p class="lead-lede">Give us the basics below. Hitting send opens your email app with everything addressed to Zack Oppenheim at Oppenheim Realty, so your info lands straight in a real inbox.</p>
-      <form class="lead-form" id="leadForm" novalidate>
-        <div class="field">
-          <label for="leadName">Full name <span class="req" aria-hidden="true">*</span></label>
-          <input id="leadName" name="name" type="text" autocomplete="name" required placeholder="Your name" />
-        </div>
-        <div class="field">
-          <label for="leadEmail">Email <span class="req" aria-hidden="true">*</span></label>
-          <input id="leadEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
-        </div>
-        <div class="field">
-          <label for="leadPhone">Phone</label>
-          <input id="leadPhone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" />
-        </div>
-        <div class="field">
-          <label for="leadFrom">Where are you moving from?</label>
-          <input id="leadFrom" name="from" type="text" autocomplete="address-level2" placeholder="City &amp; state" />
-        </div>
-        <div class="field">
-          <label for="leadTimeline">When do you want to move?</label>
-          <select id="leadTimeline" name="timeline">
-            <option>As soon as possible</option>
-            <option selected>In the next 2 to 3 months</option>
-            <option>In the next 2 to 3 years</option>
-            <option>Just exploring for now</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="leadIntent">Are you looking to&hellip;</label>
-          <select id="leadIntent" name="intent">
-            <option>Buy a home</option>
-            <option>Rent / lease</option>
-            <option>Rent first, then buy</option>
-            <option>Not sure yet</option>
-          </select>
-        </div>
-        <div class="field full">
-          <label for="leadMsg">Anything we should know?</label>
-          <textarea id="leadMsg" name="message" placeholder="Neighborhoods you like, budget, must-haves, questions&hellip;"></textarea>
-        </div>
-        <button type="submit" class="lead-submit">Send my info to Zack &rarr;</button>
-        <p class="lead-fine">Prefer to talk first? Call <a href="tel:+17868625868">786-862-5868</a> or email <a href="mailto:Zack@OppenheimRealty.com">Zack@OppenheimRealty.com</a> directly. Oppenheim Realty &middot; Fort Lauderdale, FL.</p>
-      </form>
-      <div class="lead-thanks" id="leadThanks" role="status" aria-live="polite">
-        <b>Thanks &mdash; one last tap.</b>
-        <p>Your email app should have opened with your info ready to send to Zack. If it didn&rsquo;t, <a id="leadThanksLink" href="mailto:Zack@OppenheimRealty.com">tap here to send it</a> or call <a href="tel:+17868625868">786-862-5868</a>.</p>
-      </div>
-    </div>
-      <div class="form-chooser" role="group" aria-label="Choose the buy form or the rent form">
+      <p>Buying or renting, start with the form that fits. Fill it in right here and it goes straight to Zack Oppenheim at Oppenheim Realty.</p>
+      <button type="button" class="private-cta" id="moveNowBtn">I&rsquo;d like to move now &rarr;</button>
+      <p class="movenow-note">Tell us where you&rsquo;re starting from and when you want to be here, and Zack at Oppenheim Realty will reach out personally. Still thinking it over? Pick buy or rent below and share what you can &mdash; no pressure either way.</p>
+    <div class="form-chooser" role="group" aria-label="Choose the buy form or the rent form">
         <button type="button" id="chooseBuy" aria-pressed="false" aria-controls="buyerCard">
           <small>Buying</small>
           <strong>I&rsquo;m looking to buy</strong>
@@ -1090,56 +1040,11 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
 (function(){
   "use strict";
 
-  /* ---------- I'd like to move now: open the form ---------- */
+  /* ---------- I'd like to move now: go to the buy/rent chooser ---------- */
   var moveBtn = document.getElementById("moveNowBtn");
-  var leadCard = document.getElementById("leadCard");
   moveBtn.addEventListener("click", function(){
-    var open = leadCard.classList.toggle("open");
-    moveBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    if(open){
-      leadCard.scrollIntoView({behavior:"smooth", block:"nearest"});
-      var first = document.getElementById("leadName");
-      if(first){ setTimeout(function(){ first.focus({preventScroll:true}); }, 350); }
-    }
-  });
-
-  /* ---------- Lead form: send via the visitor's email app to Zack ---------- */
-  var form = document.getElementById("leadForm");
-  var thanks = document.getElementById("leadThanks");
-  var thanksLink = document.getElementById("leadThanksLink");
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    var name = document.getElementById("leadName").value.trim();
-    var email = document.getElementById("leadEmail").value.trim();
-    if(!name || !email || email.indexOf("@") < 1){
-      thanks.classList.remove("show");
-      if(!name){ document.getElementById("leadName").focus(); }
-      else { document.getElementById("leadEmail").focus(); }
-      return;
-    }
-    var phone = document.getElementById("leadPhone").value.trim();
-    var from = document.getElementById("leadFrom").value.trim();
-    var timeline = document.getElementById("leadTimeline").value;
-    var intent = document.getElementById("leadIntent").value;
-    var msg = document.getElementById("leadMsg").value.trim();
-    var lines = [
-      "I'd like to move now \u2014 new lead from JustMoveHere.com (main site)",
-      "",
-      "Name: " + name,
-      "Email: " + email,
-      "Phone: " + (phone || "\u2014"),
-      "Moving from: " + (from || "\u2014"),
-      "Timeline: " + timeline,
-      "Looking to: " + intent,
-      "",
-      "Anything else:",
-      msg || "\u2014"
-    ];
-    var href = "mailto:Zack@OppenheimRealty.com?subject=" + encodeURIComponent("I'd like to move now \u2014 " + name + " | JustMoveHere.com") + "&body=" + encodeURIComponent(lines.join("\n"));
-    thanksLink.href = href;
-    thanks.classList.add("show");
-    thanks.scrollIntoView({behavior:"smooth", block:"nearest"});
-    window.location.href = href;
+    var chooser = document.querySelector(".form-chooser");
+    if(chooser){ chooser.scrollIntoView({behavior:"smooth", block:"center"}); }
   });
 })();
 </script>
