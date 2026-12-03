@@ -150,6 +150,9 @@
   .btn-ghost:hover{border-color:var(--blue);color:var(--blue-deep)}
   .btn-sun{background:var(--sun);color:#fff}
   .btn-sun:hover{filter:brightness(.94)}
+  .hero-cta .hero-big{background:#fff;color:#000;border-color:#fff;font-size:25px;font-weight:800;padding:24px 46px;min-height:88px;white-space:nowrap}
+  .hero-cta .hero-big:hover{background:#eef6f9}
+  @media (max-width:760px){ .hero-cta .hero-big{font-size:20px;padding:18px 30px;min-height:68px} }
   .vendor{margin-top:20px;border-top:1px dashed var(--line);padding-top:18px;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
   .vendor b{font-family:"Bricolage Grotesque",sans-serif}
   .vendor p{color:var(--ink-2);font-size:15px;max-width:56ch}
@@ -444,8 +447,8 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-in">
     <div class="hero-cta" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px">
-        <a class="btn btn-primary" href="buy.html">I&rsquo;m looking to buy &rarr;</a>
-        <a class="btn btn-sun" href="rent.html">I&rsquo;m looking to rent &rarr;</a>
+        <a class="btn hero-big" href="buy.html">I&rsquo;m looking to buy</a>
+        <a class="btn hero-big" href="rent.html">I&rsquo;m looking to rent</a>
       </div>
     <h1>New life, <span class="accent">new home.</span><br>South Florida.</h1>
     <p class="hero-tag">Start with a beach morning, end with dinner on Las Olas, and see how fast this place starts to feel like home. Your move, your lifestyle, your new home.</p>
