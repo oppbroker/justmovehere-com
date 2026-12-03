@@ -448,7 +448,6 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
         <a class="btn btn-primary" href="buy.html">I&rsquo;m looking to buy &rarr;</a>
         <a class="btn btn-sun" href="rent.html">I&rsquo;m looking to rent &rarr;</a>
       </div>
-    <span class="hero-loc"><span class="pulse"></span> Fort Lauderdale · Broward County</span>
     <h1>New life, <span class="accent">new home.</span> South Florida.</h1>
     <p class="hero-tag">Your move, your lifestyle, your new home. Start with a beach morning, end with dinner on Las Olas, and see how fast this place starts to feel like home.</p>
     <p class="hero-cap" id="heroCap">Now showing · Golden hour on the Intracoastal, a yacht heading home</p>
@@ -477,43 +476,18 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
       <p>Two kinds of people land here. The ones still picturing it, and the ones who are done picturing it. Pick your door, everything inside is built for where you are right now.</p>
     </div>
     <div class="move-grid">
-      <button type="button" class="move-card" id="btnThinking" aria-expanded="false" aria-controls="panelThinking">
+      <a class="move-card" href="explore.html" style="text-decoration:none;display:block">
         <span class="tag tag-think">Door No. 1 · Exploring</span>
         <h3>Thinking about moving here</h3>
         <p>No pressure, no sales pitch. Get a feel for the neighborhoods, the weekends, and what your timeline should actually look like.</p>
         <span class="go">Open the explorer&rsquo;s guide &rarr;</span>
-      </button>
+      </a>
       <button type="button" class="move-card" id="btnReady" aria-expanded="false" aria-controls="panelReady">
         <span class="tag tag-ready">Door No. 2 · Let&rsquo;s go</span>
         <h3>I want to move here</h3>
         <p>You&rsquo;re ready. Here&rsquo;s the straight line from this screen to a front door in Fort Lauderdale: search, tour, offer, move.</p>
         <span class="go">Open the mover&rsquo;s playbook &rarr;</span>
       </button>
-    </div>
-
-    <div class="panel" id="panelThinking" role="region" aria-label="Thinking about moving here">
-      <h3>Explore first. Decide when it feels obvious.</h3>
-      <p class="lede">Most people who move here started exactly where you are: curious. Work through the three things below and the decision usually makes itself.</p>
-      <p style="font-weight:700;margin-top:20px">1 · What&rsquo;s your timeline?</p>
-      <div class="chips" id="timelineChips" role="group" aria-label="Choose your timeline">
-        <button type="button" data-tl="dream" aria-pressed="true">Just dreaming for now</button>
-        <button type="button" data-tl="soon" aria-pressed="false">Moving in 2 to 3 months</button>
-        <button type="button" data-tl="later" aria-pressed="false">More like 2 to 3 years</button>
-      </div>
-      <div class="timeline-note" id="timelineNote" aria-live="polite"></div>
-      <p style="font-weight:700;margin-top:22px">2 · Spend a weekend like a local first</p>
-      <div class="steps">
-        <div class="step"><span class="n">Sat</span><b>Beach morning, Las Olas night</b><p>Sunrise on Fort Lauderdale Beach, lunch on the sand side of A1A, then dinner where the locals actually go out.</p></div>
-        <div class="step"><span class="n">Sun</span><b>Get on the water</b><p>Ride the free LauderGO! Water Trolley down the New River and count how many neighborhoods you can picture yourself in.</p></div>
-        <div class="step"><span class="n">Mon</span><b>Drive your shortlist</b><p>Victoria Park, Coral Ridge, the beach streets. Morning light, school runs, grocery runs. That&rsquo;s the real tour.</p></div>
-      </div>
-      <p style="font-weight:700;margin-top:22px">3 · Keep browsing, we&rsquo;ll keep it light</p>
-      <p class="lede" style="margin-top:6px">Look at real homes whenever the mood hits. No drip of daily emails, no pressure. When a question comes up, ask a person who lives here.</p>
-      <div class="panel-actions">
-        <a class="btn btn-primary" href="https://findsfloridahomes.com" target="_blank" rel="noopener">Browse homes on FindsFloridaHomes.com</a>
-        <a class="btn btn-ghost" href="#fun">See what weekends look like here</a>
-        <a class="btn btn-ghost" href="mailto:Zack@OppenheimRealty.com?subject=Thinking%20about%20moving%20to%20Fort%20Lauderdale">Ask Zack a question</a>
-      </div>
     </div>
 
     <div class="panel" id="panelReady" role="region" aria-label="I want to move here">
@@ -1008,41 +982,16 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
   show(0); start();
 
   /* ---------- Move panels ---------- */
-  var panels = { thinking: document.getElementById("panelThinking"), ready: document.getElementById("panelReady") };
-  var btns = { thinking: document.getElementById("btnThinking"), ready: document.getElementById("btnReady") };
+  var panelReady = document.getElementById("panelReady");
+  var btnReady = document.getElementById("btnReady");
   function openPanel(which){
-    Object.keys(panels).forEach(function(k){
-      var open = k===which;
-      panels[k].classList.toggle("open", open);
-      btns[k].setAttribute("aria-expanded", open ? "true" : "false");
-    });
+    var open = which==="ready";
+    panelReady.classList.toggle("open", open);
+    btnReady.setAttribute("aria-expanded", open ? "true" : "false");
   }
-  btns.thinking.addEventListener("click", function(){ openPanel("thinking"); panels.thinking.scrollIntoView({behavior: reduce?"auto":"smooth", block:"nearest"}); });
-  btns.ready.addEventListener("click", function(){ openPanel("ready"); panels.ready.scrollIntoView({behavior: reduce?"auto":"smooth", block:"nearest"}); });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-open-panel]"), function(a){
-    a.addEventListener("click", function(){ openPanel(a.getAttribute("data-open-panel")); });
-  });
+  btnReady.addEventListener("click", function(){ openPanel("ready"); panelReady.scrollIntoView({behavior: reduce?"auto":"smooth", block:"nearest"}); });
 
-  /* ---------- Timeline notes ---------- */
-  var notes = {
-    dream: { t:"Dreaming is a real stage. Treat it that way.", p:"Come down for a long weekend or two, live like a local (use the ideas below), and browse homes at your pace. When the trips start feeling like scouting instead of vacation, you will know." },
-    soon: { t:"2 to 3 months out: this is go time, but it is very doable.", p:"Get your search tight this week, tour on one focused trip or by video, and line up movers early. Zack can run the whole shortlist with you on one call so nothing waits on anyone." },
-    later: { t:"2 to 3 years out: perfect, you get the smart version of this move.", p:"Learn the neighborhoods slowly, watch how areas change, and visit in different seasons. We will happily help the whole way with no pressure, that long runway is exactly what this site is for." }
-  };
-  var noteEl = document.getElementById("timelineNote");
-  function setTl(key){
-    Array.prototype.forEach.call(document.querySelectorAll("#timelineChips button"), function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-tl")===key ? "true" : "false");
-    });
-    noteEl.innerHTML = "";
-    var b = document.createElement("b"); b.textContent = notes[key].t;
-    var p = document.createElement("p"); p.textContent = notes[key].p;
-    noteEl.appendChild(b); noteEl.appendChild(p);
-  }
-  Array.prototype.forEach.call(document.querySelectorAll("#timelineChips button"), function(b){
-    b.addEventListener("click", function(){ setTl(b.getAttribute("data-tl")); });
-  });
-  setTl("dream");
+  
 
   /* ---------- Fun things data (our own words, kept on this page) ---------- */
   var IDEAS = [
