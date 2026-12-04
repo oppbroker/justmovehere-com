@@ -166,6 +166,16 @@
       <p>The new towers rising in Fort Lauderdale and Pompano Beach, one project at a time. Pick a city, pick a project, and open its full page &mdash; residences, amenities, pricing notes, and photos, mirroring each development&rsquo;s own site. Questions on any of them go straight to Zachary at Oppenheim Realty, never a sales center.</p>
     </div>
 
+        <div class="nc-search">
+      <label class="nc-search-label" for="ncSearchInput">Search new construction</label>
+      <div class="nc-search-box">
+        <input type="text" id="ncSearchInput" placeholder="Type a building name &mdash; try &ldquo;Ritz&rdquo;, &ldquo;Selene&rdquo;, &ldquo;oceanfront&rdquo;&hellip;" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ncSearchResults" aria-autocomplete="list" />
+        <ul class="nc-search-results" id="ncSearchResults" role="listbox" hidden></ul>
+      </div>
+      <p class="nc-search-hint">Start typing a building name and pick a suggestion to open its page. You can also search by city or keyword, like oceanfront, marina, or Las Olas.</p>
+    </div>
+    <div class="city-nav" id="cityNav" role="tablist" aria-label="Choose a city"></div>
+    <div class="city-panel" data-city-panel="Fort Lauderdale">
     <h2 class="city-h">Fort Lauderdale</h2>
     <p class="city-sub">11 projects &mdash; Flagler Village, Las Olas, the New River, the Intracoastal, and the beach.</p>
     <div class="city-dropdown">
@@ -199,6 +209,8 @@
       <a class="hood proj-card" href="projects/riva-residenze.html"><h3>Riva Residenze</h3><p>The world&rsquo;s first yacht-branded residences: 36 residences plus two full-floor penthouses above the Intracoastal, with a private in-house marina.</p><p class="doorstep"><b>See the full project page &rarr;</b></p></a>
     </div>
 
+        </div>
+    <div class="city-panel" data-city-panel="Pompano Beach">
     <h2 class="city-h">Pompano Beach</h2>
     <p class="city-sub">6 projects &mdash; a boutique oceanfront market between Fort Lauderdale and Boca Raton.</p>
     <div class="city-dropdown">
@@ -221,8 +233,262 @@
       <a class="hood proj-card" href="projects/armani-casa-pompano-beach.html"><h3>Armani/Casa Residences Pompano Beach</h3><p>28 exquisite oceanfront residences &mdash; one per floor across two 19-story towers &mdash; with oversized wraparound terraces. Pricing on request.</p><p class="doorstep"><b>See the full project page &rarr;</b></p></a>
       <a class="hood proj-card" href="projects/ocean580.html"><h3>Ocean580</h3><p>A 17-residence boutique oceanfront building at 580 Briny Avenue, every home three bedrooms plus a den, starting at $4.482 million.</p><p class="doorstep"><b>See the full project page &rarr;</b></p></a>
     </div>
+    </div>
   </div>
 </section>
+<script>
+(function () {
+  // ---- Project data for the search ----
+  // Add a building: copy any line below and change name / city / url / blurb.
+  // Add a city: add its buildings here with the new city name, and add a
+  // matching city-panel section on the page (class "city-panel" with its
+  // data-city-panel attribute set to the new city name); a button for it
+  // then appears automatically.
+  var NC_PROJECTS = [
+  {
+    "name": "Ombelle Fort Lauderdale",
+    "city": "Fort Lauderdale",
+    "url": "projects/ombelle-fort-lauderdale.html",
+    "blurb": "ODA-designed twin towers in Flagler Village with 100,000 sq ft of private amenities and the city\u2019s first Equinox Fitness Club. From the $500,000s, completing 2028."
+  },
+  {
+    "name": "Viceroy Residences Fort Lauderdale",
+    "city": "Fort Lauderdale",
+    "url": "projects/viceroy-fort-lauderdale.html",
+    "blurb": "A 45-story, 500-foot Naftali Group tower between Las Olas and Flagler Village, with signature Viceroy service and more than 30,000 sq ft of amenities. From $760K."
+  },
+  {
+    "name": "Andare Residences by Pininfarina",
+    "city": "Fort Lauderdale",
+    "url": "projects/andare-residences.html",
+    "blurb": "A 45-story Pininfarina-designed tower by Related Group, directly on Las Olas Boulevard: 163 residences from $2M, completing end of 2027."
+  },
+  {
+    "name": "Sixth&Rio",
+    "city": "Fort Lauderdale",
+    "url": "projects/sixth-and-rio.html",
+    "blurb": "A boutique 8-story condominium of only 94 residences on the New River in downtown Fort Lauderdale, delivering Q4 2026, from the $800Ks."
+  },
+  {
+    "name": "3000 Waterside",
+    "city": "Fort Lauderdale",
+    "url": "projects/3000-waterside.html",
+    "blurb": "129 Sky Residences in an 18-story tower directly on the Intracoastal Waterway, from $999,999, delivery estimated Q2 2028."
+  },
+  {
+    "name": "Sage Intracoastal Residences",
+    "city": "Fort Lauderdale",
+    "url": "projects/sage-intracoastal-residences.html",
+    "blurb": "A 28-story boutique haven on the Intracoastal: only 44 fully finished residences, from $2.9M, targeted late 2027."
+  },
+  {
+    "name": "Selene Oceanfront Residences",
+    "city": "Fort Lauderdale",
+    "url": "projects/selene-oceanfront-residences.html",
+    "blurb": "Two 26-story oceanfront towers by Kolter Urban: 194 residences, completed and move-in ready, with final developer residences at newly aligned pricing."
+  },
+  {
+    "name": "St. Regis Resort & Residences, Bahia Mar",
+    "city": "Fort Lauderdale",
+    "url": "projects/st-regis-bahia-mar.html",
+    "blurb": "A $2 billion redevelopment of the 40-acre Bahia Mar site: a residential tower from about $5M plus furnished resort residences from about $3M, completing Q4 2029."
+  },
+  {
+    "name": "The Ritz-Carlton Residences, Fort Lauderdale Beach",
+    "city": "Fort Lauderdale",
+    "url": "projects/ritz-carlton-fort-lauderdale-beach.html",
+    "blurb": "83 bespoke waterfront residences at 551 Bayshore Drive with legendary Ritz-Carlton service, listed from $3.4 million."
+  },
+  {
+    "name": "Pier Sixty-Six Residences",
+    "city": "Fort Lauderdale",
+    "url": "projects/pier-sixty-six-residences.html",
+    "blurb": "Azul, Indigo, and the Resort Residences on the superyacht marina \u2014 completed and ready for immediate occupancy."
+  },
+  {
+    "name": "Riva Residenze",
+    "city": "Fort Lauderdale",
+    "url": "projects/riva-residenze.html",
+    "blurb": "The world\u2019s first yacht-branded residences: 36 residences plus two full-floor penthouses above the Intracoastal, with a private in-house marina."
+  },
+  {
+    "name": "Waldorf Astoria Residences Pompano Beach",
+    "city": "Pompano Beach",
+    "url": "projects/waldorf-astoria-pompano-beach.html",
+    "blurb": "The first stand-alone Waldorf Astoria Residences in the world: a boutique 28-story oceanfront tower with 92 residences, completing summer 2027."
+  },
+  {
+    "name": "The Ritz-Carlton Residences, Pompano Beach",
+    "city": "Pompano Beach",
+    "url": "projects/ritz-carlton-pompano-beach.html",
+    "blurb": "Two waterfront towers \u2014 Beach and Marina \u2014 on nearly five acres from ocean to Intracoastal, with a private Beach Club and Yacht Club. Near completion; two developer residences remain."
+  },
+  {
+    "name": "Salato Pompano Beach",
+    "city": "Pompano Beach",
+    "url": "projects/salato-pompano-beach.html",
+    "blurb": "A boutique beachfront condominium of just 40 residences at 305 Briny Avenue, steps from the Fisher Family Pier \u2014 now open for immediate occupancy."
+  },
+  {
+    "name": "W Pompano Beach Hotel & Residences",
+    "city": "Pompano Beach",
+    "url": "projects/w-pompano-beach.html",
+    "blurb": "The W Hotels brand comes to Pompano Beach: a 24-story oceanfront tower with 77 private residences and 296 condo-hotel suites, delivery targeted 2029."
+  },
+  {
+    "name": "Armani/Casa Residences Pompano Beach",
+    "city": "Pompano Beach",
+    "url": "projects/armani-casa-pompano-beach.html",
+    "blurb": "28 exquisite oceanfront residences \u2014 one per floor across two 19-story towers \u2014 with oversized wraparound terraces. Pricing on request."
+  },
+  {
+    "name": "Ocean580",
+    "city": "Pompano Beach",
+    "url": "projects/ocean580.html",
+    "blurb": "A 17-residence boutique oceanfront building at 580 Briny Avenue, every home three bedrooms plus a den, starting at $4.482 million."
+  }
+];
+
+  function norm(s) {
+    return (s || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function nameNorm(p) {
+    var n = norm(p.name);
+    if (n.indexOf('the ') === 0) n = n.slice(4);
+    return n;
+  }
+
+  // ---- City buttons: one button per .city-panel, first city shown by default ----
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.city-panel'));
+  var nav = document.getElementById('cityNav');
+  function activateCity(idx) {
+    panels.forEach(function (panel, j) {
+      var on = j === idx;
+      panel.hidden = !on;
+      if (panel._ncBtn) {
+        panel._ncBtn.classList.toggle('is-active', on);
+        panel._ncBtn.setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+    });
+  }
+  if (nav && panels.length) {
+    panels.forEach(function (panel, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'city-btn';
+      btn.textContent = panel.getAttribute('data-city-panel') || ('City ' + (idx + 1));
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', 'false');
+      btn.addEventListener('click', function () { activateCity(idx); });
+      panel._ncBtn = btn;
+      nav.appendChild(btn);
+    });
+    activateCity(0);
+  }
+
+  // ---- Search: name-first type-ahead suggestions across all projects ----
+  var input = document.getElementById('ncSearchInput');
+  var list = document.getElementById('ncSearchResults');
+  if (!input || !list) return;
+  var highlight = -1;
+
+  function scoreProject(p, q, tokens) {
+    var n = nameNorm(p);
+    if (n === q) return 0;
+    if (n.indexOf(q) === 0) return 1;
+    if (n.indexOf(q) !== -1) return 2;
+    var allInName = tokens.every(function (t) { return n.indexOf(t) !== -1; });
+    if (allInName) return 3;
+    if (norm(p.city).indexOf(q) !== -1) return 4;
+    var hay = norm(p.city + ' ' + p.blurb);
+    var allInHay = tokens.every(function (t) { return hay.indexOf(t) !== -1; });
+    if (allInHay) return 5;
+    if (hay.indexOf(q) !== -1) return 6;
+    return -1;
+  }
+
+  function closeList() {
+    list.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    highlight = -1;
+  }
+
+  function render(matches, q) {
+    list.innerHTML = '';
+    highlight = -1;
+    if (!q) { closeList(); return; }
+    if (!matches.length) {
+      var li = document.createElement('li');
+      li.className = 'nc-sr-none';
+      li.textContent = 'No matches. Try a building name, a city, or a keyword like oceanfront or marina.';
+      list.appendChild(li);
+    } else {
+      matches.forEach(function (p) {
+        var li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        var a = document.createElement('a');
+        a.href = p.url;
+        var name = document.createElement('span');
+        name.className = 'nc-sr-name';
+        name.textContent = p.name;
+        var city = document.createElement('span');
+        city.className = 'nc-sr-city';
+        city.textContent = p.city;
+        a.appendChild(name);
+        a.appendChild(city);
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+    }
+    list.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+  }
+
+  function update() {
+    var q = norm(input.value);
+    if (q.indexOf('the ') === 0) q = q.slice(4);
+    if (!q) { render([], ''); return; }
+    var tokens = q.split(' ');
+    var scored = [];
+    NC_PROJECTS.forEach(function (p) {
+      var s = scoreProject(p, q, tokens);
+      if (s >= 0) scored.push({ p: p, s: s });
+    });
+    scored.sort(function (a, b) {
+      if (a.s !== b.s) return a.s - b.s;
+      return a.p.name < b.p.name ? -1 : 1;
+    });
+    render(scored.slice(0, 8).map(function (x) { return x.p; }), q);
+  }
+
+  function setHighlight(i) {
+    var links = list.querySelectorAll('li a');
+    if (!links.length) return;
+    highlight = (i + links.length) % links.length;
+    Array.prototype.forEach.call(links, function (a, j) {
+      a.classList.toggle('is-highlight', j === highlight);
+    });
+  }
+
+  input.addEventListener('input', update);
+  input.addEventListener('focus', function () { if (input.value) update(); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setHighlight(highlight + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setHighlight(highlight - 1); }
+    else if (e.key === 'Enter') {
+      var links = list.querySelectorAll('li a');
+      if (links.length) {
+        e.preventDefault();
+        window.location.href = links[Math.max(highlight, 0)].getAttribute('href');
+      }
+    } else if (e.key === 'Escape') { closeList(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!list.hidden && e.target !== input && !list.contains(e.target)) closeList();
+  });
+})();
+</script>
+
 <style>
   .city-h{font-size:clamp(24px,3.4vw,32px);font-weight:800;margin:38px 0 4px}
   .city-sub{color:var(--ink-2);margin-bottom:16px}
@@ -234,6 +500,25 @@
   a.proj-card{text-decoration:none;color:inherit;display:block}
   a.proj-card:hover{border-color:var(--blue,#1590c2)}
   a.proj-card .doorstep b{color:var(--blue-deep,#0b5f86)}
+  .city-nav{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 4px}
+  .city-btn{font:inherit;font-size:16px;font-weight:700;color:var(--ink,#0b2a37);background:var(--surface,#fff);border:1.5px solid var(--line,#d5e5eb);border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer}
+  .city-btn:hover{border-color:var(--blue,#1590c2);color:var(--blue,#1590c2)}
+  .city-btn:focus{outline:3px solid var(--blue-bright,#2aa7d6);outline-offset:1px;border-color:var(--blue,#1590c2)}
+  .city-btn.is-active{background:var(--blue,#1590c2);border-color:var(--blue,#1590c2);color:#fff}
+  .city-panel[hidden]{display:none}
+  .nc-search{margin:22px 0 2px}
+  .nc-search-label{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3,#5d7d88);margin-bottom:8px}
+  .nc-search-box{position:relative;max-width:640px}
+  #ncSearchInput{width:100%;box-sizing:border-box;font:inherit;font-size:17px;color:var(--ink,#0b2a37);background:var(--surface,#fff);border:1.5px solid var(--line,#d5e5eb);border-radius:999px;padding:14px 20px;min-height:52px}
+  #ncSearchInput:hover{border-color:var(--blue,#1590c2)}
+  #ncSearchInput:focus{outline:3px solid var(--blue-bright,#2aa7d6);outline-offset:1px;border-color:var(--blue,#1590c2)}
+  .nc-search-results{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1.5px solid var(--line,#d5e5eb);border-radius:16px;box-shadow:0 12px 32px rgba(11,42,55,.14);list-style:none;margin:0;padding:6px;z-index:60;max-height:344px;overflow:auto}
+  .nc-search-results li a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink,#0b2a37)}
+  .nc-search-results li a:hover,.nc-search-results li a.is-highlight{background:rgba(21,144,194,.10)}
+  .nc-sr-name{font-weight:700}
+  .nc-sr-city{font-size:13px;font-weight:600;color:var(--blue,#1590c2);white-space:nowrap}
+  .nc-sr-none{padding:10px 12px;color:var(--ink-2,#3d5a66)}
+  .nc-search-hint{color:var(--ink-2,#3d5a66);font-size:14px;margin:8px 0 0}
 </style>
 </main>
 <footer class="contact">
