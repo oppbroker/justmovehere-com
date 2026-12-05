@@ -70,22 +70,22 @@
   @media (max-width:560px){ .brand-logo{height:64px} }
 
   /* ---------- Hero: rolling footage (photo roll standing in for Zack's video) ---------- */
-  .hero{position:relative;min-height:84svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#06222f;color:#fff}
+  .hero{position:relative;min-height:64svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#06222f;color:#fff}
   .hero-media{position:absolute;inset:0}
   .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity 1.6s ease}
   .hero-media img.on{opacity:1;animation:drift 9s ease-out forwards}
   @keyframes drift{from{transform:scale(1.03) translateX(0)}to{transform:scale(1.12) translateX(-1.6%)}}
   @media (prefers-reduced-motion: reduce){ .hero-media img.on{animation:none} .hero-media img{transition:none} }
   .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,26,38,.42) 0%,rgba(4,26,38,.05) 34%,rgba(4,26,38,.18) 58%,rgba(3,20,30,.86) 100%)}
-  .hero-in{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:22px 20px 26px}
+  .hero-in{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:16px 20px 18px}
   .hero-loc{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
   .hero-loc .pulse{width:8px;height:8px;border-radius:50%;background:#2aa7d6;flex:none}
-  .hero h1{font-size:clamp(44px,8.5vw,92px);font-weight:800;color:#fff;margin:20px 0 6px;max-width:24ch}
+  .hero h1{font-size:clamp(44px,8.5vw,92px);font-weight:800;color:#fff;margin:12px 0 4px;max-width:24ch}
   .hero h1 .accent{color:#7ed2f2;-webkit-text-stroke:1px #fff;paint-order:stroke fill}
   @media (max-width:760px){ .hero h1{font-size:8.8vw} }
   .hero-tag{font-size:clamp(19px,2.6vw,26px);font-weight:500;color:#e6f4fa;max-width:34ch}
-  .hero-proof{font-size:15px;font-weight:600;color:#fff;letter-spacing:.02em;margin:10px 0 2px}
-  .hero-cap{margin-top:14px;font-size:14px;color:rgba(230,244,250,.85);font-weight:600;letter-spacing:.04em;text-transform:uppercase;min-height:20px}
+  .hero-proof{font-size:15px;font-weight:600;color:#fff;letter-spacing:.02em;margin:6px 0 0}
+  .hero-cap{margin-top:8px;font-size:14px;color:rgba(230,244,250,.85);font-weight:600;letter-spacing:.04em;text-transform:uppercase;min-height:20px}
   .hero-choices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px;max-width:860px}
   @media (max-width:640px){ .hero-choices{grid-template-columns:1fr} }
   .choice{text-align:left;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:20px 22px;color:#fff;text-decoration:none;display:block;transition:transform .18s ease, background .18s ease;min-height:44px}
@@ -97,7 +97,7 @@
   .choice:hover{transform:translateY(-3px)}
   .choice.think:hover{background:rgba(255,255,255,.22)}
   .choice.ready:hover{background:var(--blue-deep)}
-  .hero-dots{display:flex;gap:8px;margin-top:26px;align-items:center}
+  .hero-dots{display:flex;gap:8px;margin-top:14px;align-items:center}
   .hero-dots button[data-slide]{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;padding:0;flex:none}
   .hero-dots button .bar{width:14px;height:4px;border-radius:2px;background:rgba(255,255,255,.45);display:block}
   .hero-dots button[aria-current="true"] .bar{background:#fff;width:20px}
@@ -105,7 +105,7 @@
 
   .strip{background:var(--blue-ink);color:#eaf6fa}
   @media (prefers-color-scheme: dark){ .strip{background:#0f3549} }
-  .strip-in{max-width:1180px;margin:0 auto;padding:16px 20px;display:flex;gap:10px 34px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .strip-in{max-width:1180px;margin:0 auto;padding:9px 20px;display:flex;gap:10px 34px;flex-wrap:wrap;align-items:center;justify-content:space-between}
   .strip b{font-family:"Bricolage Grotesque",sans-serif;font-size:19px}
   .strip span{font-size:15px;opacity:.85}
 
@@ -462,7 +462,7 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-in">
-    <div class="hero-cta" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+    <div class="hero-cta" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px">
         <a class="btn hero-big" href="buy.html">I&rsquo;m looking to buy</a>
         <a class="btn hero-big" href="rent.html">I&rsquo;m looking to rent</a>
         <a class="btn hero-big" href="events.html">Upcoming Events</a>
@@ -489,7 +489,7 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
 
 <main>
 <!-- MOVE -->
-<section class="sec" id="move" data-view="home" style="padding-top:28px">
+<section class="sec" id="move" data-view="home" style="padding-top:16px">
   <div class="wrap">
     <div class="sec-head">
       <h2>So, which one are you?</h2>
