@@ -535,5 +535,78 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
   </div>
   <div class="foot">JustMoveHere.com · An Oppenheim Realty project · Fort Lauderdale, Florida · <a href="../index.html#top">Back to the top</a></div>
 </footer>
+
+<style>
+/* Mobile/responsive fit (Zack, Dec 12, 2026): text must fit inside the screen on all devices.
+   Root cause fixed here: the site had no global border-box sizing, so 100%-wide padded
+   containers (hero, cards, lead form, menu links) rendered wider than the viewport. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%}
+body{overflow-x:clip}
+.wrap,.nav-in,.strip-in,.contact-in,.hero-in{max-width:1220px}
+.proj-wrap{max-width:1000px}
+main *,footer *,header *{min-width:0}
+img,video,iframe,svg,canvas{max-width:100%}
+iframe{border:0}
+p,li,h1,h2,h3,h4,figcaption,td,th,span,b,strong{overflow-wrap:break-word}
+a{overflow-wrap:anywhere}
+.btn,button,.nc-detail-btn,.city-btn,.proj-download a{max-width:100%;white-space:normal;text-align:center}
+input,select,textarea{max-width:100%}
+table{max-width:100%}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,258px),1fr))}
+.hoods,.rhythm,.teaser-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.proj-gallery{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.proj-downloads{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.hero-choices,.move-grid,.city-pick,.form-chooser,.lead-form,.loc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.feature{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.contact-in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.bucket-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.free-lists{grid-template-columns:repeat(3,minmax(0,1fr))}
+.brand{min-width:0}
+.brand-logo{max-width:100%;object-fit:contain}
+.nav-menu .nav-links{min-width:0;width:min(280px,calc(100vw - 32px))}
+.hero-loc{max-width:100%}
+.lead-card{overflow:visible}
+.lead-card iframe,#info-sheet iframe,.cognito-form,[class*="cognito"]{max-width:100%!important}
+@media (max-width:900px){.bucket-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.feature{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+ .wrap,.nav-in,.strip-in,.contact-in,.proj-wrap{padding-left:16px;padding-right:16px}
+ .hero-in{padding-left:16px;padding-right:16px}
+ .nav-links{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .brand{max-width:calc(100% - 58px)}
+ .move-grid,.contact-in,.free-lists{grid-template-columns:minmax(0,1fr)}
+ .hero h1{font-size:8.3vw}
+ .proj-hero h1{font-size:clamp(27px,8vw,34px)}
+ .sec-head h1,.sec-head h2{overflow-wrap:break-word}
+ .search{flex:1 1 100%}
+ .contact .who{flex-wrap:wrap}
+ .nc-sr-city{white-space:normal;text-align:right}
+ .city-card-count{white-space:normal;text-align:right}
+}
+@media (max-width:760px){.loc-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.hero-choices,.city-pick{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+ .form-chooser,.lead-form{grid-template-columns:minmax(0,1fr)}
+ .panel{padding:20px 16px}
+ .lead-card{padding:22px 16px}
+ .movenow-band{padding:28px 16px}
+ .event,.hood,.choice{padding-left:16px;padding-right:16px}
+ .feature .txt{padding-left:16px;padding-right:16px}
+ .city-dropdown,.city-dropdown-select{width:100%}
+ .hero-cta .hero-big{white-space:normal;padding-left:20px;padding-right:20px}
+ .btn{padding-left:18px;padding-right:18px}
+ .kicker,.proj-kicker,.event .when{letter-spacing:.09em}
+ .loc-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){.bucket-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:380px){
+ .wrap,.nav-in,.strip-in,.contact-in,.proj-wrap,.hero-in{padding-left:14px;padding-right:14px}
+ .nav-links a{font-size:12.5px;padding-left:2px;padding-right:2px}
+ .hero h1{font-size:8.1vw}
+ body{font-size:16.5px}
+}
+</style>
 </body>
 </html>
