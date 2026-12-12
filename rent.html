@@ -538,5 +538,150 @@ table{max-width:100%}
  body{font-size:16.5px}
 }
 </style>
+
+<!-- Cognito form loading/fallback safeguard (added Dec 12, 2026) -->
+<style>
+#buyerCard,#renterCard,#info-sheet{scroll-margin-top:calc(var(--nav-h,68px) + 14px)}
+@media (max-width:760px){#buyerCard,#renterCard,#info-sheet{scroll-margin-top:128px}}
+.jmh-form-status{box-sizing:border-box;max-width:100%;margin:18px 0;padding:16px 18px;border:1.5px solid #1590c2;border-radius:14px;background:#fff;color:#000;text-align:left;font-size:16px;line-height:1.5;overflow-wrap:break-word}
+.jmh-form-status[hidden]{display:none!important}
+.jmh-form-status p{margin:0}
+.jmh-form-status a{display:inline-block;margin-top:10px;padding:11px 18px;border:1.5px solid #1590c2;border-radius:999px;background:#fff;color:#1590c2;font-weight:700;text-decoration:none;max-width:100%}
+.jmh-form-status a:hover,.jmh-form-status a:focus-visible{background:#1590c2;color:#fff}
+</style>
+<script>
+(function(){
+  "use strict";
+  /* If a Cognito embed is slow or blocked, show loading text, then a direct
+     link to the same form. Timers count visible time only, so a hidden
+     homepage card is never penalized. Everything here removes itself as
+     soon as real form fields render. The embeds themselves are untouched. */
+  var FORMS = {
+    "21": { label: "Buyer Information Sheet", lower: "buyer information sheet",
+            url: "https://www.cognitoforms.com/OppenheimRealty/BuyerInformationSheetV2" },
+    "23": { label: "Rental Information Sheet", lower: "rental information sheet",
+            url: "https://www.cognitoforms.com/OppenheimRealty/RentalInformationSheetV2" }
+  };
+  var LOADING_AFTER = 1500;   /* ms of visible time before loading text */
+  var FALLBACK_AFTER = 12000; /* ms of visible time before the direct link */
+
+  Array.prototype.forEach.call(
+    document.querySelectorAll('script[src*="cognitoforms.com/f/seamless.js"]'),
+    function(embed){
+      var info = FORMS[embed.getAttribute("data-form")];
+      if(!info || !embed.parentNode){ return; }
+      var card = embed.closest ? embed.closest(".lead-card") : null;
+      var container = card || embed.parentNode;
+
+      var status = document.createElement("div");
+      status.className = "jmh-form-status";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      status.hidden = true;
+      embed.parentNode.insertBefore(status, embed.nextSibling);
+
+      var done = false, running = false, fallbackShown = false;
+      var elapsed = 0, visibleSince = 0;
+      var loadingTimer = null, fallbackTimer = null, poll = null, classObserver = null;
+
+      function isVisible(){ return !card || card.classList.contains("open"); }
+
+      function fieldsRendered(){
+        var fields = container.querySelectorAll("input, select, textarea");
+        for(var i = 0; i < fields.length; i++){
+          var f = fields[i];
+          if(status.contains(f)){ continue; }
+          if(f.type === "hidden"){ continue; }
+          if(f.offsetWidth > 0 || f.offsetHeight > 0 || f.getClientRects().length){ return true; }
+        }
+        return false;
+      }
+
+      function clearTimers(){
+        if(loadingTimer){ clearTimeout(loadingTimer); loadingTimer = null; }
+        if(fallbackTimer){ clearTimeout(fallbackTimer); fallbackTimer = null; }
+        if(poll){ clearInterval(poll); poll = null; }
+      }
+
+      function finish(){
+        done = true; running = false; clearTimers();
+        if(classObserver){ classObserver.disconnect(); classObserver = null; }
+        if(status.parentNode){ status.parentNode.removeChild(status); }
+      }
+
+      function check(){
+        if(!done && isVisible() && fieldsRendered()){ finish(); return true; }
+        return done;
+      }
+
+      function showLoading(){
+        if(done || fallbackShown || check()){ return; }
+        status.innerHTML = "";
+        var p = document.createElement("p");
+        p.textContent = "Loading the " + info.lower + "...";
+        status.appendChild(p);
+        status.hidden = false;
+      }
+
+      function showFallback(){
+        if(done || check()){ return; }
+        fallbackShown = true;
+        status.innerHTML = "";
+        var p = document.createElement("p");
+        p.textContent = "The form is taking longer than usual to load. You can open it directly instead:";
+        var a = document.createElement("a");
+        a.href = info.url;
+        a.textContent = "Open the " + info.label;
+        status.appendChild(p);
+        status.appendChild(a);
+        status.hidden = false;
+        /* Polling continues while visible, so this still disappears on its
+           own if the embed renders late. */
+      }
+
+      function startVisible(){
+        if(done || running || !isVisible()){ return; }
+        if(check()){ return; }
+        running = true;
+        visibleSince = Date.now();
+        if(!fallbackShown){
+          if(elapsed < LOADING_AFTER){
+            loadingTimer = setTimeout(showLoading, LOADING_AFTER - elapsed);
+          } else if(status.hidden){
+            showLoading();
+          }
+          fallbackTimer = setTimeout(showFallback, Math.max(0, FALLBACK_AFTER - elapsed));
+        }
+        poll = setInterval(check, 400);
+      }
+
+      function stopVisible(){
+        if(!running){ return; }
+        elapsed += Date.now() - visibleSince;
+        running = false;
+        clearTimers();
+      }
+
+      if(card && window.MutationObserver){
+        classObserver = new MutationObserver(function(){
+          if(isVisible()){
+            /* Cognito measures hidden forms at load; its own docs recommend
+               resize() right after a hidden form is shown. Safe no-op if the
+               script was blocked. */
+            setTimeout(function(){
+              try{ if(window.Cognito && typeof window.Cognito.resize === "function"){ window.Cognito.resize(); } }catch(e){}
+            }, 0);
+            startVisible();
+          } else {
+            stopVisible();
+          }
+        });
+        classObserver.observe(card, { attributes: true, attributeFilter: ["class"] });
+      }
+      startVisible();
+    }
+  );
+})();
+</script>
 </body>
 </html>
