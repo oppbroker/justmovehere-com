@@ -375,6 +375,12 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
 .proj-sec ul.plan-list li:last-child{margin-bottom:0}
 .proj-sec ul.plan-list li::marker{color:#1590c2}
 .proj-sec ul.plan-list b{color:#000}
+.proj-downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0 0}
+.proj-download{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--surface)}
+.proj-download h3{font-size:20px;margin:0 0 8px}
+.proj-download p{color:var(--ink-2);font-size:15.5px;text-align:left;margin:0 0 16px}
+.proj-download a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:999px;background:#000;color:#fff;border:2px solid #1590c2;font-weight:700;text-decoration:none}
+.proj-download a:hover{background:#1590c2;color:#fff}
 </style>
 <script type="application/ld+json">
 {
@@ -461,7 +467,19 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
     <div class="proj-gallery">
       <figure><img src="../media/salato-pompano-beach-dusk.jpg" alt="Salato Pompano Beach &mdash; Ocean-to-building view at dusk" loading="lazy"><figcaption>Ocean-to-building view at dusk</figcaption></figure>
     </div>
-    <p>The official site features a video tour of the 806 model showroom unit and a virtual tour of the Calder villa, and offers a downloadable look book and detailed fact sheet. Ask Zachary for the video tours and the look book.</p>
+    <p>Download the Salato look book and detailed fact sheet below. There is also a video tour of the 806 model showroom unit and a virtual tour of the Calder villa. Ask Zachary for the video tours.</p>
+    <div class="proj-downloads">
+      <div class="proj-download">
+        <h3>Look Book</h3>
+        <p>Renderings, residences, resort amenities, and the Pompano Beach location.</p>
+        <a href="salato-look-book.pdf" download>Download Look Book (PDF)</a>
+      </div>
+      <div class="proj-download">
+        <h3>Detailed Fact Sheet</h3>
+        <p>Building features, residence features, amenities, services, and surrounding area.</p>
+        <a href="salato-fact-sheet.pdf" download>Download Fact Sheet (PDF)</a>
+      </div>
+    </div>
   </section>
 
   <div class="proj-hero">
@@ -508,7 +526,7 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
     <p>Talk to Zachary &mdash; he&rsquo;ll confirm the latest pricing, availability, and floor plans for you.</p>
     <p><a class="ask-cta" href="mailto:Zack@OppenheimRealty.com?subject=Salato%20Pompano%20Beach">Ask Zachary about this project &rarr;</a></p>
   </div>
-  <p class="proj-source">Details from the project&rsquo;s official website (salatoresidences.com), November 2026. Floor-plan sizes come from the developer&rsquo;s published plans. The official site publishes no pricing; the from-$2.4M figure is as currently listed on JustMoveHere. Pricing and availability change fast &mdash; Zachary confirms the latest before you decide anything.</p>
+  <p class="proj-source">Details from the project&rsquo;s official website, November 2026. Floor-plan sizes come from the developer&rsquo;s published plans. The official site publishes no pricing; the from-$2.4M figure is as currently listed on JustMoveHere. Pricing and availability change fast &mdash; Zachary confirms the latest before you decide anything.</p>
 </main>
 
 <footer class="contact">
