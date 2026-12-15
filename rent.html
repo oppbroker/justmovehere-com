@@ -411,7 +411,7 @@ body[data-current-view="home"] #neighborhoods .sub-back{display:none}
       <h1>I&rsquo;m looking to rent</h1>
       <p>Tell Zachary what you&rsquo;re looking for and he&rsquo;ll get to work.</p>
     </div>
-    <script src="https://www.cognitoforms.com/f/seamless.js" data-key="30nqYL7fnkye7uxdlrjb5w" data-form="23"></script>
+    <div class="jmh-form-border"><script src="https://www.cognitoforms.com/f/seamless.js" data-key="30nqYL7fnkye7uxdlrjb5w" data-form="23"></script></div>
   </div>
 </section>
 </main>
@@ -683,5 +683,27 @@ table{max-width:100%}
   );
 })();
 </script>
+
+<!-- Centered logo, burger far right (Zack, Dec 14, 2026) -->
+<style>
+/* Full-width header: equal 1fr side columns keep the logo truly centered
+   in the viewport, and the burger sits at the far right with safe padding. */
+.nav-in{max-width:none;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:0;row-gap:4px;align-items:center;padding-left:12px;padding-right:12px;box-sizing:border-box}
+.nav-in>.brand{grid-column:2;grid-row:1;justify-self:center;max-width:none;margin:0}
+.nav-in>.brand .brand-logo{max-width:calc(100vw - 124px);object-fit:contain}
+.nav-in>.nav-menu{grid-column:3;grid-row:1;justify-self:end;margin-left:0}
+.nav-in>.nav-menu .nav-links{right:0;left:auto;max-width:calc(100vw - 24px)}
+/* Homepage only: the Dec 2 top-bar links keep their labels and links, on
+   their own centered row under the logo so nothing overlaps. They remain
+   hidden at 760px and under, exactly as before. */
+.nav-in>.top-nav{grid-column:1/-1;grid-row:2;justify-self:center;justify-content:center;margin-left:0;padding-bottom:8px}
+</style>
+<!-- Bordered buyer/renter information sheets (Zack, Dec 14, 2026) -->
+<style>
+.jmh-form-border{box-sizing:border-box;width:100%;max-width:100%;margin-top:18px;padding:18px;border:2px solid #1590c2;border-radius:18px;background:#fff;color:#000;text-align:left}
+.jmh-form-border iframe,.jmh-form-border .cognito-form,.jmh-form-border [class*="cognito"]{box-sizing:border-box;max-width:100%!important}
+.jmh-form-border .jmh-form-status{margin:0}
+@media (max-width:760px){.jmh-form-border{margin-top:14px;padding:10px;border-radius:14px}}
+</style>
 </body>
 </html>
